@@ -17,12 +17,12 @@ async function main() {
 
   console.log('Connected to PostgreSQL successfully.');
 
-  // 1. Ensure ADMIN role exists
-  const roleCheck = await client.query('SELECT id FROM "Role" WHERE name = $1;', ['ADMIN']);
+  // 1. Ensure ADMIN role exists in "roles" table
+  const roleCheck = await client.query('SELECT id FROM "roles" WHERE name = $1;', ['ADMIN']);
   let adminRoleId;
   if (roleCheck.rows.length === 0) {
     const roleInsert = await client.query(
-      'INSERT INTO "Role" (id, name, "createdAt", "updatedAt") VALUES (gen_random_uuid(), $1, NOW(), NOW()) RETURNING id;',
+      'INSERT INTO "roles" (id, name, "createdAt") VALUES (gen_random_uuid(), $1, NOW()) RETURNING id;',
       ['ADMIN']
     );
     adminRoleId = roleInsert.rows[0].id;
@@ -32,25 +32,25 @@ async function main() {
     console.log('Role ADMIN already exists:', adminRoleId);
   }
 
-  // 2. Ensure initial Admin user exists
+  // 2. Ensure initial Admin user exists in "users" table
   const adminEmail = 'admin@prismbazar.com';
   const adminPass = 'Admin123456!';
   const hashedPassword = hashPassword(adminPass);
 
-  const userCheck = await client.query('SELECT id FROM "User" WHERE email = $1;', [adminEmail]);
+  const userCheck = await client.query('SELECT id FROM "users" WHERE email = $1;', [adminEmail]);
   let adminUserId;
   if (userCheck.rows.length === 0) {
     const userInsert = await client.query(
-      `INSERT INTO "User" (id, name, email, password, "phoneNumber", "isActive", "isEmailVerified", "isVerified", "createdAt", "updatedAt")
+      `INSERT INTO "users" (id, name, email, password, "phoneNumber", "isActive", "isEmailVerified", "isVerified", "createdAt", "updatedAt")
        VALUES (gen_random_uuid(), $1, $2, $3, $4, true, true, true, NOW(), NOW()) RETURNING id;`,
       ['Prism Bazar Admin', adminEmail, hashedPassword, `admin:${adminEmail}`]
     );
     adminUserId = userInsert.rows[0].id;
     console.log(`Created Admin user [${adminEmail}] with ID:`, adminUserId);
 
-    // Link user to admin role
+    // Link user to admin role in "user_roles" table
     await client.query(
-      'INSERT INTO "UserRole" (id, "userId", "roleId") VALUES (gen_random_uuid(), $1, $2);',
+      'INSERT INTO "user_roles" (id, "userId", "roleId") VALUES (gen_random_uuid(), $1, $2);',
       [adminUserId, adminRoleId]
     );
     console.log('Linked Admin user to ADMIN role.');
