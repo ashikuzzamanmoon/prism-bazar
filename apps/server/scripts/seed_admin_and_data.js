@@ -1,0 +1,69 @@
+const { Client } = require('pg');
+const { randomBytes, scryptSync } = require('crypto');
+
+function hashPassword(password) {
+  const salt = randomBytes(16).toString('hex');
+  const hash = scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${hash}`;
+}
+
+async function main() {
+  const connectionString =
+    process.env.DATABASE_URL ||
+    'postgresql://prism_user:PrismBazar2026Secure!@localhost:5432/prism_bazar?schema=public';
+
+  const client = new Client({ connectionString });
+  await client.connect();
+
+  console.log('Connected to PostgreSQL successfully.');
+
+  // 1. Ensure ADMIN role exists
+  const roleCheck = await client.query('SELECT id FROM "Role" WHERE name = $1;', ['ADMIN']);
+  let adminRoleId;
+  if (roleCheck.rows.length === 0) {
+    const roleInsert = await client.query(
+      'INSERT INTO "Role" (id, name, "createdAt", "updatedAt") VALUES (gen_random_uuid(), $1, NOW(), NOW()) RETURNING id;',
+      ['ADMIN']
+    );
+    adminRoleId = roleInsert.rows[0].id;
+    console.log('Created Role ADMIN:', adminRoleId);
+  } else {
+    adminRoleId = roleCheck.rows[0].id;
+    console.log('Role ADMIN already exists:', adminRoleId);
+  }
+
+  // 2. Ensure initial Admin user exists
+  const adminEmail = 'admin@prismbazar.com';
+  const adminPass = 'Admin123456!';
+  const hashedPassword = hashPassword(adminPass);
+
+  const userCheck = await client.query('SELECT id FROM "User" WHERE email = $1;', [adminEmail]);
+  let adminUserId;
+  if (userCheck.rows.length === 0) {
+    const userInsert = await client.query(
+      `INSERT INTO "User" (id, name, email, password, "phoneNumber", "isActive", "isEmailVerified", "isVerified", "createdAt", "updatedAt")
+       VALUES (gen_random_uuid(), $1, $2, $3, $4, true, true, true, NOW(), NOW()) RETURNING id;`,
+      ['Prism Bazar Admin', adminEmail, hashedPassword, `admin:${adminEmail}`]
+    );
+    adminUserId = userInsert.rows[0].id;
+    console.log(`Created Admin user [${adminEmail}] with ID:`, adminUserId);
+
+    // Link user to admin role
+    await client.query(
+      'INSERT INTO "UserRole" (id, "userId", "roleId") VALUES (gen_random_uuid(), $1, $2);',
+      [adminUserId, adminRoleId]
+    );
+    console.log('Linked Admin user to ADMIN role.');
+  } else {
+    adminUserId = userCheck.rows[0].id;
+    console.log(`Admin user [${adminEmail}] already exists.`);
+  }
+
+  await client.end();
+  console.log('Admin seeding completed successfully.');
+}
+
+main().catch((err) => {
+  console.error('Error in seed_admin_and_data:', err);
+  process.exit(1);
+});
