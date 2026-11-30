@@ -3,18 +3,41 @@ import { AppModule } from "./app.module";
 import { ValidationPipe, VersioningType } from "@nestjs/common";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 import { WINSTON_MODULE_NEST_PROVIDER } from "nest-winston";
+import { NestExpressApplication } from "@nestjs/platform-express";
+import { join } from "path";
+import * as fs from "fs";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true });
   app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
   const logger = app.get(WINSTON_MODULE_NEST_PROVIDER);
+
+  // Serve local uploaded files statically
+  const uploadsDir = join(process.cwd(), "public", "uploads");
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+  app.useStaticAssets(uploadsDir, {
+    prefix: "/uploads/",
+  });
 
   app.enableCors({
     origin: [
       "https://portal.prismbazar.com",
+      "https://admin.prismbazar.com",
       "https://prismbazar.com",
+      "https://www.prismbazar.com",
+      "http://prismbazar.com",
+      "http://www.prismbazar.com",
+      "http://admin.prismbazar.com",
       "http://localhost:3001",
       "http://localhost:3000",
+      "http://localhost:5001",
+      "http://localhost:5000",
+      "http://189.72.187.187:3000",
+      "http://189.72.187.187:5001",
+      "http://189.72.187.187:5000",
+      "http://189.72.187.187",
     ],
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
     credentials: true,
