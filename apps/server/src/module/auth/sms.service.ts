@@ -8,16 +8,14 @@ export class SmsService {
     private senderId = 'PRISMBZR';
     private apiUrl = 'http://bulksmsbd.net/api/smsapi';
     async sendOtpMessage(phone: string, code: string) {
-        if (!URL) {
-            throw new Error('SMS URL is missing.');
-        }
+        const formattedPhone = phone.startsWith('88') ? phone : `88${phone.replace(/^\+/, '')}`;
         const message = `Prism Bazar Verification: Your OTP is ${code}. It is valid for 2 minutes. Please do not share this code with anyone. Thank you for choosing Prism Bazar!`;
         try {
 
             const formData = new URLSearchParams();
             formData.append('api_key', this.apiKey);
             formData.append('type', 'text');
-            formData.append('number', phone);
+            formData.append('number', formattedPhone);
             formData.append('senderid', this.senderId);
             formData.append('message', message);
 
