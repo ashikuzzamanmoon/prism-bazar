@@ -4,14 +4,28 @@ import { HttpException, HttpStatus, Injectable, Logger } from "@nestjs/common";
 export class SmsService {
     private readonly logger = new Logger(SmsService.name);
 
-    private apiKey = '6vI4HabIPduVr3c1d8pv';
-    private senderId = 'PRISMBZR';
-    private apiUrl = 'http://bulksmsbd.net/api/smsapi';
+    private get apiKey(): string {
+        return process.env.SMS_API_KEY || '';
+    }
+
+    private get senderId(): string {
+        return process.env.SMS_SENDER_ID || 'PRISMBZR';
+    }
+
+    private get apiUrl(): string {
+        return process.env.SMS_API_URL || 'https://bulksmsbd.net/api/smsapi';
+    }
+
     async sendOtpMessage(phone: string, code: string) {
         const formattedPhone = phone.startsWith('88') ? phone : `88${phone.replace(/^\+/, '')}`;
         const message = `Prism Bazar Verification: Your OTP is ${code}. It is valid for 2 minutes. Please do not share this code with anyone. Thank you for choosing Prism Bazar!`;
-        try {
 
+        if (!this.apiKey) {
+            this.logger.warn(`[SMS Service] No SMS_API_KEY configured. Mock OTP for ${formattedPhone}: ${code}`);
+            return;
+        }
+
+        try {
             const formData = new URLSearchParams();
             formData.append('api_key', this.apiKey);
             formData.append('type', 'text');
