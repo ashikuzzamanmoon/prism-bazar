@@ -17,25 +17,28 @@ async function main() {
 
   console.log('Connected to PostgreSQL successfully.');
 
-  // 1. Ensure ADMIN role exists in "roles" table
-  const roleCheck = await client.query('SELECT id FROM "roles" WHERE name = $1;', ['ADMIN']);
-  let adminRoleId;
-  if (roleCheck.rows.length === 0) {
-    const roleInsert = await client.query(
-      'INSERT INTO "roles" (id, name, "createdAt") VALUES (gen_random_uuid(), $1, NOW()) RETURNING id;',
-      ['ADMIN']
-    );
-    adminRoleId = roleInsert.rows[0].id;
-    console.log('Created Role ADMIN:', adminRoleId);
-  } else {
-    adminRoleId = roleCheck.rows[0].id;
-    console.log('Role ADMIN already exists:', adminRoleId);
+  // 1. Ensure USER, ADMIN, SUPER_ADMIN roles exist
+  const roles = ['USER', 'ADMIN', 'SUPER_ADMIN'];
+  for (const roleName of roles) {
+    const roleCheck = await client.query('SELECT id FROM "roles" WHERE name = $1;', [roleName]);
+    if (roleCheck.rows.length === 0) {
+      await client.query(
+        'INSERT INTO "roles" (id, name, "createdAt") VALUES (gen_random_uuid(), $1, NOW());',
+        [roleName]
+      );
+      console.log(`Created Role [${roleName}].`);
+    } else {
+      console.log(`Role [${roleName}] already exists.`);
+    }
   }
 
   // 2. Ensure initial Admin user exists in "users" table
   const adminEmail = 'admin@prismbazar.com';
   const adminPass = 'Admin123456!';
   const hashedPassword = hashPassword(adminPass);
+
+  const adminRoleCheck = await client.query('SELECT id FROM "roles" WHERE name = $1;', ['ADMIN']);
+  const adminRoleId = adminRoleCheck.rows[0].id;
 
   const userCheck = await client.query('SELECT id FROM "users" WHERE email = $1;', [adminEmail]);
   let adminUserId;
@@ -48,7 +51,6 @@ async function main() {
     adminUserId = userInsert.rows[0].id;
     console.log(`Created Admin user [${adminEmail}] with ID:`, adminUserId);
 
-    // Link user to admin role in "user_roles" table
     await client.query(
       'INSERT INTO "user_roles" (id, "userId", "roleId") VALUES (gen_random_uuid(), $1, $2);',
       [adminUserId, adminRoleId]
@@ -60,7 +62,7 @@ async function main() {
   }
 
   await client.end();
-  console.log('Admin seeding completed successfully.');
+  console.log('Roles and Admin seeding completed successfully.');
 }
 
 main().catch((err) => {
