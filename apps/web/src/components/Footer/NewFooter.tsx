@@ -141,10 +141,10 @@ const NewFooter = () => {
           </a>
 
           <a
-            href="mailto:prismbazar@gmail.com"
+            href="mailto:prismbazaronline@gmail.com"
             className="block text-sm font-medium text-gray-500 hover:text-black transition-colors mt-2"
           >
-            prismbazar@gmail.com
+            prismbazaronline@gmail.com
           </a>
         </div>
       </div>

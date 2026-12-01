@@ -134,8 +134,8 @@ const ContactPage = () => {
                     </div>
                     <div className="pt-1">
                       <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-1">Email Address</h3>
-                      <a href="mailto:prismbazar@gmail.com" className="text-lg font-bold text-slate-800 hover:text-primary transition-colors inline-block break-all">
-                        prismbazar@gmail.com
+                      <a href="mailto:prismbazaronline@gmail.com" className="text-lg font-bold text-slate-800 hover:text-primary transition-colors inline-block break-all">
+                        prismbazaronline@gmail.com
                       </a>
                     </div>
                   </div>

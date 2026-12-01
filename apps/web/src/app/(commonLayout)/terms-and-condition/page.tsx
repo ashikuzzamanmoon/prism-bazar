@@ -62,7 +62,7 @@ const TermsOfServicePage = () => {
                 হেল্পলাইন ও ইমেইল
               </span>
               <span className="text-muted-foreground sm:w-2/3">
-                +88 01712-714334 | prismbazar@gmail.com
+                +88 01712-714334 | prismbazaronline@gmail.com
               </span>
             </li>
             <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
@@ -269,10 +269,10 @@ const TermsOfServicePage = () => {
                 </span>
                 <p className="text-foreground font-medium text-lg mt-1">
                   <a
-                    href="mailto:prismbazar@gmail.com"
+                    href="mailto:prismbazaronline@gmail.com"
                     className="hover:text-primary transition-colors"
                   >
-                    prismbazar@gmail.com
+                    prismbazaronline@gmail.com
                   </a>
                 </p>
               </div>

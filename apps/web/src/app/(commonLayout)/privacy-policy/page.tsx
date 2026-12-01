@@ -170,10 +170,10 @@ const PrivacyPolicyPage = () => {
                 </span>
                 <p className="text-foreground font-medium text-lg mt-1">
                   <a
-                    href="mailto:prismbazar@gmail.com"
+                    href="mailto:prismbazaronline@gmail.com"
                     className="hover:text-primary transition-colors"
                   >
-                    prismbazar@gmail.com
+                    prismbazaronline@gmail.com
                   </a>
                 </p>
               </div>

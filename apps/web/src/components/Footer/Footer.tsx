@@ -142,14 +142,14 @@ export default function Footer() {
                             </a>
 
                             {/* Email */}
-                            <a href="mailto:prismbazar@gmail.com" className="flex items-center group">
+                            <a href="mailto:prismbazaronline@gmail.com" className="flex items-center group">
                                 <div className="bg-white shadow-sm border border-gray-100 p-2.5 rounded-xl mr-4 group-hover:bg-[#ff7200] transition-colors duration-300">
                                     <Mail className="w-5 h-5 text-[#ff7200] group-hover:text-white transition-colors duration-300" />
                                 </div>
                                 <div className="flex flex-col">
                                     <span className="text-gray-400 text-[11px] font-semibold uppercase tracking-wider">Email Us</span>
                                     <span className="text-gray-800 text-[15px] font-bold group-hover:text-[#ff7200] transition-colors line-clamp-1">
-                                        prismbazar@gmail.com
+                                        prismbazaronline@gmail.com
                                     </span>
                                 </div>
                             </a>
