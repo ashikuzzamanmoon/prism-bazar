@@ -196,7 +196,7 @@ export default function Footer() {
                 <div className="container mx-auto max-w-7xl px-4">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                         <p className="text-[14px] text-gray-400">
-                            © {new Date().getFullYear()} <span className="text-white font-bold tracking-wide">One<span className="text-[#ff7200]">Tech</span></span>. All rights reserved.
+                            © {new Date().getFullYear()} <span className="text-white font-bold tracking-wide">Prism<span className="text-[#16a34a]"> Bazar</span></span>. All rights reserved.
                         </p>
 
                         {/* Legal Links */}
