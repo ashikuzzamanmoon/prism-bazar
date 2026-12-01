@@ -158,7 +158,7 @@ const Card = ({ productData }: { productData: IProduct }) => {
                                 ৳ {Number(productData.basePrice).toLocaleString("en-BD")}
                             </span>
                         ) : null}
-                        <span className="text-base font-bold text-[#ff7200]">
+                        <span className="text-base font-bold text-[#16a34a]">
                             ৳ {Number(productData.price).toLocaleString("en-BD")}
                         </span>
                     </div>

@@ -178,7 +178,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                         {/* Bill To */}
                         <div className="px-8 py-6">
                             <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-gray-400 mb-3 flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-[#ff7200] inline-block" />
+                                <span className="w-2 h-2 rounded-full bg-[#16a34a] inline-block" />
                                 Customer Info
                             </p>
                             <p className="text-base font-bold text-gray-900 mb-3">
@@ -187,7 +187,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                             <div className="space-y-2">
                                 <div className="flex items-center gap-2.5 text-sm text-gray-600">
                                     <svg
-                                        className="text-[#ff7200] flex-shrink-0"
+                                        className="text-[#16a34a] flex-shrink-0"
                                         width="14"
                                         height="14"
                                         viewBox="0 0 24 24"
@@ -202,7 +202,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                                 </div>
                                 <div className="flex items-center gap-2.5 text-sm text-gray-600">
                                     <svg
-                                        className="text-[#ff7200] flex-shrink-0"
+                                        className="text-[#16a34a] flex-shrink-0"
                                         width="14"
                                         height="14"
                                         viewBox="0 0 24 24"
@@ -216,7 +216,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                                 </div>
                                 <div className="flex items-center gap-2.5 text-sm text-gray-600">
                                     <svg
-                                        className="text-[#ff7200] flex-shrink-0"
+                                        className="text-[#16a34a] flex-shrink-0"
                                         width="14"
                                         height="14"
                                         viewBox="0 0 24 24"
@@ -235,7 +235,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                         {/* Order Status */}
                         <div className="px-8 py-6">
                             <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-gray-400 mb-3 flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-[#ff7200] inline-block" />
+                                <span className="w-2 h-2 rounded-full bg-[#16a34a] inline-block" />
                                 Order Status
                             </p>
                             <div className="space-y-2.5">
@@ -277,7 +277,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                     {/* ── Items ── */}
                     <div className="px-8 py-6">
                         <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-gray-400 mb-4 flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-[#ff7200] inline-block" />
+                            <span className="w-2 h-2 rounded-full bg-[#16a34a] inline-block" />
                             Items in Order{" "}
                             <span className="text-red-400 normal-case font-semibold tracking-normal ml-1">
                                 (not processed)
@@ -327,7 +327,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                                                     {item.options.map((opt) => (
                                                         <span
                                                             key={opt.id}
-                                                            className="inline-flex items-center gap-1 bg-orange-50 border border-orange-100 rounded-md px-2 py-0.5 text-[11px] text-[#ff7200] font-semibold"
+                                                            className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-100 rounded-md px-2 py-0.5 text-[11px] text-[#16a34a] font-semibold"
                                                         >
                                                             {typeof opt.group === "object" &&
                                                                 opt.group !== null && (
@@ -335,7 +335,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
                                                                 )}
                                                             {opt.value}
                                                             {opt.extraPrice > 0 && (
-                                                                <span className="text-[#ff944d] ml-0.5">
+                                                                <span className="text-[#22c55e] ml-0.5">
                                                                     +{formatCurrency(opt.extraPrice)}
                                                                 </span>
                                                             )}
@@ -443,7 +443,7 @@ const OrderFail = ({ invoiceData }: { invoiceData: Order }) => {
 
                     <button
                         onClick={() => (window.location.href = "/checkout")}
-                        className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#ff7200] hover:bg-[#ff944d] text-white font-bold text-sm shadow-md shadow-orange-200 transition-colors"
+                        className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#16a34a] hover:bg-[#22c55e] text-white font-bold text-sm shadow-md shadow-emerald-200 transition-colors"
                     >
                         <svg
                             width="16"

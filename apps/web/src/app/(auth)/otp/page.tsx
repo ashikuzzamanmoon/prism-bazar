@@ -265,7 +265,7 @@ const OtpPage = () => {
                     variant="outline"
                     onClick={handleResend}
                     disabled={resendDisabled || resending}
-                    className={`w-full py-4 shadow-none rounded-xl hover:bg-orange-500 transition-colors ${resendDisabled || resending ? "opacity-60 cursor-not-allowed" : ""
+                    className={`w-full py-4 shadow-none rounded-xl hover:bg-[#15803d] hover:text-white transition-colors ${resendDisabled || resending ? "opacity-60 cursor-not-allowed" : ""
                         }`}
                 >
                     {resending

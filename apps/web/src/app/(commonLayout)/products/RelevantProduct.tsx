@@ -126,8 +126,8 @@ export default function RelevantProduct({
             ))}
           </CarouselContent>
           <div className="flex justify-end gap-2 mt-8">
-            <CarouselPrevious className="relative inset-auto rounded-full bg-[#FF7200] text-white border-none" />
-            <CarouselNext className="relative inset-auto rounded-full bg-[#FF7200] text-white border-none" />
+            <CarouselPrevious className="relative inset-auto rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white border-none" />
+            <CarouselNext className="relative inset-auto rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white border-none" />
           </div>
         </Carousel>
       </div>

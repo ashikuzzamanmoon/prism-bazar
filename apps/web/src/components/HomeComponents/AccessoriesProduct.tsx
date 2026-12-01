@@ -80,12 +80,12 @@ const AccessoriesProduct = ({ productData }: { productData: IProduct[] }) => {
         <div className="flex justify-between items-center mb-6">
           <div>
             <h2 className="text-xl font-semibold text-gray-800">Accessories</h2>
-            <div className="h-0.5 w-10 bg-[#ff7200] rounded-full mt-1" />
+            <div className="h-0.5 w-10 bg-[#16a34a] rounded-full mt-1" />
           </div>
           <div className="flex items-center gap-4">
             <Link
               href="/products?collection=gadgets-and-accessories"
-              className="text-sm font-medium text-[#ff7200] hover:text-[#e66a00] hover:underline transition-all"
+              className="text-sm font-medium text-[#16a34a] hover:text-[#15803d] hover:underline transition-all"
             >
               View All
             </Link>
@@ -94,7 +94,7 @@ const AccessoriesProduct = ({ productData }: { productData: IProduct[] }) => {
               variant="outline"
               size="icon"
               onClick={scrollPrev}
-              className="bg-[#ff7200] hover:bg-[#e66a00] rounded-full text-white border-[#ff7200] hover:border-[#e66a00] h-8 w-8"
+              className="bg-[#16a34a] hover:bg-[#15803d] rounded-full text-white border-[#16a34a] hover:border-[#15803d] h-8 w-8"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -102,7 +102,7 @@ const AccessoriesProduct = ({ productData }: { productData: IProduct[] }) => {
               variant="outline"
               size="icon"
               onClick={scrollNext}
-              className="bg-[#ff7200] hover:bg-[#e66a00] rounded-full text-white border-[#ff7200] hover:border-[#e66a00] h-8 w-8"
+              className="bg-[#16a34a] hover:bg-[#15803d] rounded-full text-white border-[#16a34a] hover:border-[#15803d] h-8 w-8"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>

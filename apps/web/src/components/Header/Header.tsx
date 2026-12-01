@@ -586,7 +586,7 @@ const MobileCollectionItem = ({
       </div>
 
       {open && (
-        <ul className="mt-1 ml-3 pl-3 border-l-2 border-orange-100 space-y-0.5">
+        <ul className="mt-1 ml-3 pl-3 border-l-2 border-emerald-100 space-y-0.5">
           {collection.categories.map((category) => (
             <li key={category.id}>
               <div className="flex items-center">

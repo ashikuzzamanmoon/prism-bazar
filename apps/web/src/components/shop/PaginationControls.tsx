@@ -30,7 +30,7 @@ export default function PaginationControls({
       {page > 1 ? (
         <Link
           href={buildHref(pathname, params, page - 1)}
-          className="inline-flex items-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition hover:border-orange-500 hover:text-orange-500"
+          className="inline-flex items-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition hover:border-[#16a34a] hover:text-[#16a34a]"
         >
           <ChevronLeft className="mr-2 h-4 w-4" />
           Previous
@@ -47,7 +47,7 @@ export default function PaginationControls({
       {hasNextPage ? (
         <Link
           href={buildHref(pathname, params, page + 1)}
-          className="inline-flex items-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition hover:border-orange-500 hover:text-orange-500"
+          className="inline-flex items-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition hover:border-[#16a34a] hover:text-[#16a34a]"
         >
           Next
           <ChevronRight className="ml-2 h-4 w-4" />

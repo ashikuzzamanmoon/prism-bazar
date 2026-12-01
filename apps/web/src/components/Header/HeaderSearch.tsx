@@ -96,9 +96,9 @@ const HeaderSearch = ({ className }: { className?: string }) => {
               submitSearch();
             }
           }}
-          className="w-full h-10 pl-10 pr-10 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:bg-white focus:border-[#ff7200] focus:ring-1 focus:ring-[#ff7200] transition-all duration-200"
+          className="w-full h-10 pl-10 pr-10 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:bg-white focus:border-[#16a34a] focus:ring-1 focus:ring-[#16a34a] transition-all duration-200"
         />
-        <Search className="absolute left-3 h-4 w-4 text-gray-400 group-focus-within:text-[#ff7200] transition-colors" />
+        <Search className="absolute left-3 h-4 w-4 text-gray-400 group-focus-within:text-[#16a34a] transition-colors" />
 
         {searchQuery && (
           <button
@@ -134,7 +134,7 @@ const HeaderSearch = ({ className }: { className?: string }) => {
                   key={product.id}
                   href={`/products/${product.slug}`}
                   onClick={handleSuggestionClick}
-                  className="flex items-center gap-3 px-4 py-2.5 hover:bg-orange-50 transition-colors border-b border-gray-50 last:border-0"
+                  className="flex items-center gap-3 px-4 py-2.5 hover:bg-emerald-50 transition-colors border-b border-gray-50 last:border-0"
                 >
                   <div className="relative w-10 h-10 bg-gray-100 rounded-md overflow-hidden shrink-0">
                     <Image
@@ -150,7 +150,7 @@ const HeaderSearch = ({ className }: { className?: string }) => {
                     <p className="font-medium text-gray-800 text-sm truncate">
                       {product.title}
                     </p>
-                    <p className="text-xs text-[#ff7200] font-semibold mt-0.5">
+                    <p className="text-xs text-[#16a34a] font-semibold mt-0.5">
                       ৳ {product.basePrice}
                     </p>
                   </div>
@@ -159,7 +159,7 @@ const HeaderSearch = ({ className }: { className?: string }) => {
               <button
                 type="button"
                 onClick={submitSearch}
-                className="mx-2 mt-2 flex w-[calc(100%-1rem)] items-center justify-center rounded-md bg-orange-500 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-600"
+                className="mx-2 mt-2 flex w-[calc(100%-1rem)] items-center justify-center rounded-md bg-[#16a34a] px-3 py-2 text-sm font-semibold text-white hover:bg-[#15803d]"
               >
                 View all search results
               </button>
@@ -172,7 +172,7 @@ const HeaderSearch = ({ className }: { className?: string }) => {
               <button
                 type="button"
                 onClick={submitSearch}
-                className="mt-4 inline-flex rounded-md border border-orange-300 px-3 py-2 text-sm font-medium text-orange-500 hover:bg-orange-50"
+                className="mt-4 inline-flex rounded-md border border-emerald-300 px-3 py-2 text-sm font-medium text-[#16a34a] hover:bg-emerald-50"
               >
                 Search anyway
               </button>

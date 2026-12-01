@@ -75,11 +75,11 @@ const PreOwnedProductCard = ({ productData }: { productData: IProduct }) => {
 
 
     return (
-        <div className={`h-full group relative bg-white border border-gray-100 hover:border-orange-200 rounded-xl overflow-hidden hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300 flex flex-col cursor-pointer`}>
+        <div className={`h-full group relative bg-white border border-gray-100 hover:border-emerald-200 rounded-xl overflow-hidden hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300 flex flex-col cursor-pointer`}>
 
             {productData.condition === "PRE_OWNED" && (
                 <div className="absolute top-3 left-3 z-10">
-                    <span className="bg-[#ff7200]/80 text-white text-[8px] md:text-[10px] font-bold px-2 py-1 rounded-full shadow-sm">
+                    <span className="bg-[#16a34a]/80 text-white text-[8px] md:text-[10px] font-bold px-2 py-1 rounded-full shadow-sm">
                         Pre-owned
                     </span>
                 </div>
@@ -139,7 +139,7 @@ const PreOwnedProductCard = ({ productData }: { productData: IProduct }) => {
                     )}
 
                     {/* Title */}
-                    <h3 className="text-[13px] md:text-sm font-semibold text-gray-800 line-clamp-2 leading-snug mb-3 group-hover:text-[#ff7200] transition-colors duration-200">
+                    <h3 className="text-[13px] md:text-sm font-semibold text-gray-800 line-clamp-2 leading-snug mb-3 group-hover:text-[#16a34a] transition-colors duration-200">
                         {productData.title}
                     </h3>
 
@@ -148,7 +148,7 @@ const PreOwnedProductCard = ({ productData }: { productData: IProduct }) => {
                         <div className="flex items-center justify-between  mb-2">
                             <div className="flex  items-center gap-2">
 
-                                <span className="text-base md:text-lg font-bold text-[#ff7200] leading-none">
+                                <span className="text-base md:text-lg font-bold text-[#16a34a] leading-none">
                                     ৳ {Number(productData.price).toLocaleString("en-BD")}
                                 </span>
                                 <span className="text-[11px] md:text-sm text-gray-400 line-through leading-none mb-1">
@@ -165,7 +165,7 @@ const PreOwnedProductCard = ({ productData }: { productData: IProduct }) => {
                                     e.stopPropagation();
                                     handleAddToBuy(productData);
                                 }}
-                                className="w-full py-1.5 px-1 rounded-lg text-xs md:text-sm font-medium text-white bg-[#ff7200] hover:bg-[#e66a00] border border-transparent transition-all duration-200 flex items-center justify-center gap-2"
+                                className="w-full py-1.5 px-1 rounded-lg text-xs md:text-sm font-medium text-white bg-[#16a34a] hover:bg-[#15803d] border border-transparent transition-all duration-200 flex items-center justify-center gap-2"
                             >
                                 <ShoppingCart className="w-3.5 h-3.5 md:w-4 md:h-4" />
                                 Buy Now

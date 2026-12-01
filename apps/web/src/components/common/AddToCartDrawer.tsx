@@ -136,12 +136,12 @@ const CartSidebarContent = () => {
                 <SidebarFooter className="p-4 bg-background">
                     {cartItems.length > 0 ? (
                         <Link href={"/checkout"} className="w-full" onClick={handleClose}>
-                            <button className="bg-[#ff7200] text-white py-2 px-4 rounded-full w-full">
+                            <button className="bg-[#16a34a] hover:bg-[#15803d] transition-colors text-white py-2 px-4 rounded-full w-full">
                                 Checkout
                             </button>
                         </Link>
                     ) : (
-                        <button className="bg-[#ff7200] text-white py-2 px-4 rounded-full w-full">
+                        <button className="bg-[#16a34a] hover:bg-[#15803d] transition-colors text-white py-2 px-4 rounded-full w-full">
                             Add Some Product
                         </button>
                     )}

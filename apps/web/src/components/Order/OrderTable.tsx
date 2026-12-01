@@ -1139,7 +1139,7 @@ const InvoiceModal = ({
             <button
               onClick={handleDownload}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#16a34a] hover:bg-[#22c55e] text-white text-xs font-bold shadow-lg shadow-orange-500/25 transition-all disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#16a34a] hover:bg-[#22c55e] text-white text-xs font-bold shadow-lg shadow-emerald-500/25 transition-all disabled:opacity-60"
             >
               {loading ? (
                 <Loader2 size={13} className="animate-spin" />
@@ -1255,13 +1255,13 @@ const ExpandedRow = ({
                               {item.color.name}
                             </span>
                           )}
-                          <span className="bg-orange-50 border border-orange-100 rounded px-1.5 py-0.5 text-[10px] text-[#16a34a] font-bold">
+                          <span className="bg-emerald-50 border border-emerald-100 rounded px-1.5 py-0.5 text-[10px] text-[#16a34a] font-bold">
                             ×{item.quantity}
                           </span>
                           {item.options.map((opt) => (
                             <span
                               key={opt.id}
-                              className="bg-orange-50 border border-orange-100 rounded px-1.5 py-0.5 text-[10px] text-[#16a34a] font-semibold"
+                              className="bg-emerald-50 border border-emerald-100 rounded px-1.5 py-0.5 text-[10px] text-[#16a34a] font-semibold"
                             >
                               {opt.group.title}: {opt.value}
                               {opt.extraPrice > 0 && ` +${fmt(opt.extraPrice)}`}
@@ -1383,7 +1383,7 @@ const ExpandedRow = ({
 
 const EmptyOrders = () => (
   <div className="flex flex-col items-center justify-center py-20 text-center">
-    <div className="w-20 h-20 rounded-full bg-orange-50 flex items-center justify-center mb-5">
+    <div className="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mb-5">
       <ShoppingBag size={36} className="text-[#16a34a]/50" />
     </div>
     <h3 className="text-lg font-bold text-gray-800 mb-1.5">No orders yet</h3>
@@ -1441,7 +1441,7 @@ export const OrderTable = ({ myOrderData }: { myOrderData: Order[] }) => {
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
           <h2 className="text-base font-bold text-gray-900">My Orders</h2>
-          <span className="text-xs text-[#16a34a] font-semibold bg-orange-50 border border-orange-100 px-2.5 py-1 rounded-full tabular-nums">
+          <span className="text-xs text-[#16a34a] font-semibold bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full tabular-nums">
             {myOrderData.length} {myOrderData.length === 1 ? "order" : "orders"}
           </span>
         </div>
@@ -1476,7 +1476,7 @@ export const OrderTable = ({ myOrderData }: { myOrderData: Order[] }) => {
                   <React.Fragment key={order.id}>
                     <tr
                       onClick={() => toggleRow(order.id)}
-                      className={`cursor-pointer transition-colors ${open ? "bg-orange-50/30" : "hover:bg-gray-50/60"}`}
+                      className={`cursor-pointer transition-colors ${open ? "bg-emerald-50/30" : "hover:bg-gray-50/60"}`}
                     >
                       <td className="pl-6 pr-4 py-4">
                         <div className="flex items-center gap-2">
@@ -1531,7 +1531,7 @@ export const OrderTable = ({ myOrderData }: { myOrderData: Order[] }) => {
                       >
                         <button
                           onClick={() => setModalOrder(order)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 text-gray-500 text-xs font-semibold hover:border-[#16a34a]/50 hover:text-[#16a34a] hover:bg-orange-50 transition-all"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 text-gray-500 text-xs font-semibold hover:border-[#16a34a]/50 hover:text-[#16a34a] hover:bg-emerald-50 transition-all"
                         >
                           <FileText size={12} /> View
                         </button>

@@ -219,7 +219,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
           style={{
             fontSize: "28px",
             fontWeight: 900,
-            color: "#ff7200",
+            color: "#16a34a",
             letterSpacing: "-1px",
             lineHeight: 1.1,
           }}
@@ -248,7 +248,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
     <div
       style={{
         height: "3px",
-        background: "linear-gradient(to right, #ff7200, #ff944d, #ff7200)",
+        background: "linear-gradient(to right, #16a34a, #22c55e, #16a34a)",
       }}
     />
 
@@ -280,7 +280,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
               width: "8px",
               height: "8px",
               borderRadius: "50%",
-              background: "#ff7200",
+              background: "#16a34a",
               display: "inline-block",
             }}
           />
@@ -332,7 +332,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
                 height="13"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#ff7200"
+                stroke="#16a34a"
                 strokeWidth="2"
                 style={{ flexShrink: 0, marginTop: "1px" }}
               >
@@ -364,7 +364,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
               width: "8px",
               height: "8px",
               borderRadius: "50%",
-              background: "#ff7200",
+              background: "#16a34a",
               display: "inline-block",
             }}
           />
@@ -498,7 +498,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
             width: "8px",
             height: "8px",
             borderRadius: "50%",
-            background: "#ff7200",
+            background: "#16a34a",
             display: "inline-block",
           }}
         />
@@ -523,7 +523,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
                     fontWeight: 700,
                     letterSpacing: "2px",
                     textTransform: "uppercase" as const,
-                    color: "#ff7200",
+                    color: "#16a34a",
                     textAlign: (i === 0
                       ? "left"
                       : i === 3
@@ -644,14 +644,14 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
                             borderRadius: "4px",
                             padding: "2px 7px",
                             fontSize: "11px",
-                            color: "#ff7200",
+                            color: "#16a34a",
                             fontWeight: 600,
                           }}
                         >
                           {opt.group.title}: {opt.value}
                           {opt.extraPrice > 0 && (
                             <span
-                              style={{ color: "#ff944d", marginLeft: "3px" }}
+                              style={{ color: "#22c55e", marginLeft: "3px" }}
                             >
                               +{formatCurrency(opt.extraPrice)}
                             </span>
@@ -750,7 +750,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
                     fontSize: "10px",
                     fontWeight: 700,
                     background: "#FFF0E6",
-                    color: "#ff7200",
+                    color: "#16a34a",
                     padding: "2px 7px",
                     borderRadius: "4px",
                   }}
@@ -783,7 +783,7 @@ const InvoiceTemplate = ({ order }: { order: Order }) => (
             style={{
               fontSize: "22px",
               fontWeight: 900,
-              color: "#ff7200",
+              color: "#16a34a",
               letterSpacing: "-0.5px",
             }}
           >
@@ -974,14 +974,14 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
             </p>
             <p className="text-sm text-gray-500 mt-0.5">
               A confirmation has been sent to{" "}
-              <span className="text-[#ff7200] font-semibold">
+              <span className="text-[#16a34a] font-semibold">
                 {invoiceData?.customer?.email}
               </span>
             </p>
           </div>
           <div className="ml-auto hidden sm:block text-right">
             <p className="text-xs text-gray-400">Order ID</p>
-            <p className="text-xl font-black text-[#ff7200] tracking-tight">
+            <p className="text-xl font-black text-[#16a34a] tracking-tight">
               #{invoiceData?.traxId}
             </p>
           </div>
@@ -1012,7 +1012,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
               <p className="text-[10px] font-bold tracking-[2px] text-gray-400 uppercase">
                 Invoice
               </p>
-              <p className="text-3xl font-black text-[#ff7200] tracking-tight">
+              <p className="text-3xl font-black text-[#16a34a] tracking-tight">
                 #{invoiceData?.traxId}
               </p>
               <p className="text-sm text-gray-500">
@@ -1026,14 +1026,14 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
           </div>
 
           {/* Orange gradient bar */}
-          <div className="h-1 bg-gradient-to-r from-[#ff7200] via-[#ff944d] to-[#ff7200]" />
+          <div className="h-1 bg-gradient-to-r from-[#16a34a] via-[#22c55e] to-[#16a34a]" />
 
           {/* Info Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
             {/* Bill To */}
             <div className="px-8 py-6">
               <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-gray-400 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#ff7200] inline-block" />
+                <span className="w-2 h-2 rounded-full bg-[#16a34a] inline-block" />
                 Bill To
               </p>
               <p className="text-base font-bold text-gray-900 mb-3">
@@ -1042,7 +1042,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5 text-sm text-gray-600">
                   <svg
-                    className="text-[#ff7200] flex-shrink-0"
+                    className="text-[#16a34a] flex-shrink-0"
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
@@ -1057,7 +1057,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
                 </div>
                 <div className="flex items-center gap-2.5 text-sm text-gray-600">
                   <svg
-                    className="text-[#ff7200] flex-shrink-0"
+                    className="text-[#16a34a] flex-shrink-0"
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
@@ -1071,7 +1071,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
                 </div>
                 <div className="flex items-center gap-2.5 text-sm text-gray-600">
                   <svg
-                    className="text-[#ff7200] flex-shrink-0"
+                    className="text-[#16a34a] flex-shrink-0"
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
@@ -1090,7 +1090,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
             {/* Payment Details */}
             <div className="px-8 py-6">
               <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-gray-400 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#ff7200] inline-block" />
+                <span className="w-2 h-2 rounded-full bg-[#16a34a] inline-block" />
                 Payment Details
               </p>
               <div className="space-y-2.5">
@@ -1134,23 +1134,23 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
           {/* Items */}
           <div className="px-8 py-6">
             <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-gray-400 mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#ff7200] inline-block" />
+              <span className="w-2 h-2 rounded-full bg-[#16a34a] inline-block" />
               Order Items
             </p>
             <div className="overflow-x-auto -mx-2">
               <table className="w-full text-sm min-w-[520px]">
                 <thead>
-                  <tr className="bg-orange-50">
-                    <th className="text-left text-[10px] font-bold tracking-widest uppercase text-[#ff7200] px-4 py-3 rounded-l-xl">
+                  <tr className="bg-emerald-50">
+                    <th className="text-left text-[10px] font-bold tracking-widest uppercase text-[#16a34a] px-4 py-3 rounded-l-xl">
                       Product
                     </th>
-                    <th className="text-center text-[10px] font-bold tracking-widest uppercase text-[#ff7200] px-4 py-3">
+                    <th className="text-center text-[10px] font-bold tracking-widest uppercase text-[#16a34a] px-4 py-3">
                       Qty
                     </th>
-                    <th className="text-center text-[10px] font-bold tracking-widest uppercase text-[#ff7200] px-4 py-3">
+                    <th className="text-center text-[10px] font-bold tracking-widest uppercase text-[#16a34a] px-4 py-3">
                       Unit Price
                     </th>
-                    <th className="text-right text-[10px] font-bold tracking-widest uppercase text-[#ff7200] px-4 py-3 rounded-r-xl">
+                    <th className="text-right text-[10px] font-bold tracking-widest uppercase text-[#16a34a] px-4 py-3 rounded-r-xl">
                       Total
                     </th>
                   </tr>
@@ -1189,11 +1189,11 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
                               {item.options.map((opt) => (
                                 <span
                                   key={opt.id}
-                                  className="inline-flex items-center gap-1 bg-orange-50 border border-orange-100 rounded-md px-2 py-0.5 text-[11px] text-[#ff7200] font-semibold"
+                                  className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-100 rounded-md px-2 py-0.5 text-[11px] text-[#16a34a] font-semibold"
                                 >
                                   {opt.group.title}: {opt.value}
                                   {opt.extraPrice > 0 && (
-                                    <span className="text-[#ff944d] ml-0.5">
+                                    <span className="text-[#22c55e] ml-0.5">
                                       +{formatCurrency(opt.extraPrice)}
                                     </span>
                                   )}
@@ -1234,7 +1234,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
                   <span className="text-sm text-gray-500 flex items-center gap-2">
                     Discount
                     {invoiceData.summary.discount.code && (
-                      <span className="text-[10px] font-bold bg-orange-100 text-[#ff7200] px-2 py-0.5 rounded-md">
+                      <span className="text-[10px] font-bold bg-emerald-100 text-[#16a34a] px-2 py-0.5 rounded-md">
                         {invoiceData.summary.discount.code}
                       </span>
                     )}
@@ -1251,7 +1251,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
                   <span className="text-sm font-bold text-gray-900">
                     Total Amount
                   </span>
-                  <span className="text-2xl font-black text-[#ff7200] tracking-tight">
+                  <span className="text-2xl font-black text-[#16a34a] tracking-tight">
                     {formatCurrency(invoiceData.summary.total)}
                   </span>
                 </div>
@@ -1260,7 +1260,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
           </div>
 
           {/* Footer */}
-          <div className="bg-orange-50 border-t border-orange-100 px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="bg-emerald-50 border-t border-emerald-100 px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <img
                 src="/prism-bazar-logo.svg"
@@ -1292,7 +1292,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
           <button
             onClick={handleDownloadPdf}
             disabled={generating}
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border-2 border-[#ff7200] text-[#ff7200] font-bold text-sm hover:bg-orange-50 transition-colors disabled:opacity-60"
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border-2 border-[#16a34a] text-[#16a34a] font-bold text-sm hover:bg-emerald-50 transition-colors disabled:opacity-60"
           >
             {generating ? (
               <Loader2 size={16} className="animate-spin" />
@@ -1315,7 +1315,7 @@ const OrderSuccess = ({ invoiceData }: { invoiceData: Order }) => {
 
           <button
             onClick={() => (window.location.href = "/")}
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#ff7200] hover:bg-[#ff944d] text-white font-bold text-sm shadow-md shadow-orange-200 transition-colors"
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#16a34a] hover:bg-[#22c55e] text-white font-bold text-sm shadow-md shadow-emerald-200 transition-colors"
           >
             Continue Shopping
             <svg

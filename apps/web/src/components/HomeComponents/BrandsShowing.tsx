@@ -92,7 +92,7 @@ const BrandsShowing = ({ brandData }: { brandData: IBrand[] }) => {
                                 >
                                     <a
                                         href={`/products?brand=${brand.slug}`}
-                                        className="flex flex-col justify-between items-center p-2 md:p-3 border border-gray-100 text-gray-800 rounded-lg cursor-pointer transition-all duration-300 hover:border-[#ff7200] hover:shadow-md group"
+                                        className="flex flex-col justify-between items-center p-2 md:p-3 border border-gray-100 text-gray-800 rounded-lg cursor-pointer transition-all duration-300 hover:border-[#16a34a] hover:shadow-md group"
                                     >
                                         {/* Brand image */}
                                         <div className="flex items-center justify-center mb-2 w-16 h-16 overflow-hidden">
@@ -106,7 +106,7 @@ const BrandsShowing = ({ brandData }: { brandData: IBrand[] }) => {
                                         </div>
 
                                         {/* Brand name */}
-                                        <span className="text-sm font-semibold text-center text-gray-700 group-hover:text-[#ff7200] transition-colors duration-300">
+                                        <span className="text-sm font-semibold text-center text-gray-700 group-hover:text-[#16a34a] transition-colors duration-300">
                                             {brand.title}
                                         </span>
                                     </a>

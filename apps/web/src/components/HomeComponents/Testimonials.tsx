@@ -65,7 +65,7 @@ const Testimonials = () => {
       .map((_, i) => (
         <Star
           key={i}
-          className={`h-4 w-4 ${i < rating ? "text-[#FF7200] fill-[#FF7200]" : "text-gray-300"
+          className={`h-4 w-4 ${i < rating ? "text-amber-400 fill-amber-400" : "text-gray-300"
             }`}
         />
       ));

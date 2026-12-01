@@ -35,8 +35,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <div className="mb-6 rounded-3xl border border-gray-200 bg-linear-to-r from-white via-orange-50 to-amber-50 px-6 py-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-500">
+      <div className="mb-6 rounded-3xl border border-gray-200 bg-linear-to-r from-white via-emerald-50 to-teal-50 px-6 py-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#16a34a]">
           Search
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
