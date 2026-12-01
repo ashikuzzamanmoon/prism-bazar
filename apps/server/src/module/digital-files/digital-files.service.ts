@@ -87,15 +87,13 @@ export class DigitalFilesService {
       return digitalFile;
     }
 
-    // Check if user has purchased this product and payment is confirmed/success
+    // Check if user has purchased this product and payment is verified/success
     const purchased = await this.prisma.orderItem.findFirst({
       where: {
         productId: digitalFile.productId,
         order: {
           userId,
-          paymentStatus: {
-            in: ['SUCCESS', 'PENDING'],
-          },
+          paymentStatus: 'SUCCESS',
         },
       },
     });
