@@ -148,7 +148,7 @@ const ContactPage = () => {
                     <div className="pt-1">
                       <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-1">Our Office</h3>
                       <p className="text-slate-800 font-medium leading-relaxed text-lg">
-                        আলামপুর চৌরাস্তা, কাজীপুর,<br />
+                        আলমপুর চৌরাস্তা, কাজীপুর,<br />
                         সিরাজগঞ্জ, বাংলাদেশ
                       </p>
                     </div>
@@ -317,7 +317,7 @@ const ContactPage = () => {
                 </div>
                 <div>
                   <p className="font-bold text-slate-900 tracking-tight">Prism Bazar</p>
-                  <p className="text-sm font-medium text-slate-500">আলামপুর চৌরাস্তা, কাজীপুর, সিরাজগঞ্জ</p>
+                  <p className="text-sm font-medium text-slate-500">আলমপুর চৌরাস্তা, কাজীপুর, সিরাজগঞ্জ</p>
                 </div>
               </div>
             </div>
