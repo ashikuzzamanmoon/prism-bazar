@@ -3,23 +3,6 @@ import { Mail, Phone, MapPin, ArrowRight, ShieldCheck, Truck, Clock } from "luci
 import Image from "next/image";
 
 export default function Footer() {
-    const sslImages = [
-        { name: "amex", src: "/ssl/amex.svg" },
-        { name: "bkash", src: "/ssl/bkash.svg" },
-        { name: "dinersclub", src: "/ssl/dinersclub.svg" },
-        { name: "dmoney", src: "/ssl/dmoney.svg" },
-        { name: "ipay", src: "/ssl/ipay.svg" },
-        { name: "mastercard", src: "/ssl/mastercard.svg" },
-        { name: "nagad", src: "/ssl/nagad.svg" },
-        { name: "nexus", src: "/ssl/nexus.svg" },
-        { name: "qcash", src: "/ssl/qcash.svg" },
-        { name: "rocket", src: "/ssl/rocket.svg" },
-        { name: "surecash", src: "/ssl/surecash.svg" },
-        { name: "tapnpay", src: "/ssl/tapnpay.svg" },
-        { name: "unionpay", src: "/ssl/unionpay.svg" },
-        { name: "visa", src: "/ssl/visa.svg" },
-    ];
-
     return (
         <footer className="bg-[#fafafa] mt-auto font-sans relative">
             {/* Top brand accent border */}
@@ -203,43 +186,6 @@ export default function Footer() {
                         <div>
                             <h4 className="font-bold text-gray-900 text-[14px]">24/7 Support</h4>
                             <p className="text-gray-500 text-[12px] leading-snug mt-1">Dedicated support anytime<br />via phone or email</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Payment Methods Section */}
-            <div className="bg-white border-y border-gray-200/80">
-                <div className="container mx-auto max-w-7xl px-4 py-8">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div className="flex flex-col items-center md:items-start gap-2">
-                            <h4 className="text-[13px] font-bold text-gray-800 uppercase tracking-widest flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                                100% Secure Payments
-                            </h4>
-                            <div className="w-32 hover:scale-105 transition-transform duration-300">
-                                <Image
-                                    src={"/ssl/ssllogo.png"}
-                                    alt="SSL Secure"
-                                    width={140}
-                                    height={50}
-                                    className="object-contain"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="flex flex-wrap justify-center md:justify-end items-center gap-2.5 max-w-2xl">
-                            {sslImages.map((image) => (
-                                <div key={image.name} className="bg-gray-50 border border-gray-100 px-3 py-2 rounded-lg hover:shadow-md hover:border-gray-200 transition-all duration-300">
-                                    <Image
-                                        src={image.src}
-                                        alt={image.name}
-                                        width={42}
-                                        height={28}
-                                        className="h-6 w-auto object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-                                    />
-                                </div>
-                            ))}
                         </div>
                     </div>
                 </div>

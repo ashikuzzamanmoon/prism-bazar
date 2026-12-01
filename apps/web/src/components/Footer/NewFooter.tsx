@@ -2,23 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 const NewFooter = () => {
-  const sslImages = [
-    { name: "amex", src: "/ssl/amex.svg" },
-    { name: "bkash", src: "/ssl/bkash.svg" },
-    { name: "dinersclub", src: "/ssl/dinersclub.svg" },
-    { name: "dmoney", src: "/ssl/dmoney.svg" },
-    { name: "ipay", src: "/ssl/ipay.svg" },
-    { name: "mastercard", src: "/ssl/mastercard.svg" },
-    { name: "nagad", src: "/ssl/nagad.svg" },
-    { name: "nexus", src: "/ssl/nexus.svg" },
-    { name: "qcash", src: "/ssl/qcash.svg" },
-    { name: "rocket", src: "/ssl/rocket.svg" },
-    { name: "surecash", src: "/ssl/surecash.svg" },
-    { name: "tapnpay", src: "/ssl/tapnpay.svg" },
-    { name: "unionpay", src: "/ssl/unionpay.svg" },
-    { name: "visa", src: "/ssl/visa.svg" },
-  ];
-
   return (
     <footer className="bg-gray-100 px-6 md:px-16 py-16">
       <div className="max-w-7xl mx-auto grid grid-cols-12 gap-8">
@@ -163,30 +146,6 @@ const NewFooter = () => {
           >
             prismbazar@gmail.com
           </a>
-        </div>
-      </div>
-
-      {/* SSL Section */}
-      <div className="max-w-7xl mx-auto mt-12 flex flex-col items-center justify-center gap-6">
-        <Image
-          src="/ssl/ssllogo.png"
-          alt="SSL Secure"
-          width={140}
-          height={50}
-          className="object-contain"
-        />
-
-        <div className="flex flex-wrap justify-center md:justify-end items-center gap-3 ">
-          {sslImages.map((image) => (
-            <Image
-              key={image.name}
-              src={image.src}
-              alt={image.name}
-              width={100}
-              height={100}
-              className=" h-10 w-auto object-contain"
-            />
-          ))}
         </div>
       </div>
     </footer>
